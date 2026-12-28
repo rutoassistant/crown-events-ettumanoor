@@ -30,8 +30,10 @@ jobs:
       - run: BASE_PATH=/crown-events-ettumanoor NEXT_PUBLIC_BASE=/crown-events-ettumanoor NEXT_EXPORT=1 npm run build
       - uses: actions/configure-pages@v5
         with:
-          # self-enables Pages on first run — also covers forks, where
-          # Pages starts disabled and can't be enabled by the fork's API
+          # On a brand-new repo Pages must be enabled once manually
+          # (repo Settings → Pages, or: gh api -X POST repos/OWNER/REPO/pages
+          #  -f clobber_mode=true -f build_type=workflow) — the GITHUB_TOKEN
+          # can't always self-create the site. After that, every push deploys.
           enablement: "true"
       - uses: actions/upload-pages-artifact@v4
         with:
