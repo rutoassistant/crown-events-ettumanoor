@@ -13,7 +13,7 @@ const CATS = [
     title: "An experience to remember",
     body: "Celebrate your love in a warm, personal setting with only your closest family and friends. We craft cozy, elegant moments that feel entirely yours — every detail planned so the day feels unhurried.",
     img: `${IMG}/intimate.jpg`,
-    grad: "photo--rust",
+    grad: "photo--rust photo--grade",
   },
   {
     kicker: "Cultural Weddings",
@@ -27,7 +27,7 @@ const CATS = [
     title: "Forget venues. Think destinations.",
     body: "Let your wedding day be an unforgettable getaway. From travel logistics to exquisite styling, we plan every detail so the focus stays on enjoying the celebration — not managing it.",
     img: `${IMG}/destination.jpg`,
-    grad: "photo",
+    grad: "photo photo--grade",
   },
   {
     kicker: "Traditional Weddings",
@@ -53,7 +53,7 @@ const SERVICES = [
 
 const TEAM = [
   [`${IMG}/team1.jpg`, "photo"],
-  [`${IMG}/team2.jpg`, "photo--rust"],
+  [`${IMG}/team2.jpg`, "photo--rust photo--grade"],
   [`${IMG}/team3.jpg`, "photo--camel"],
   [`${IMG}/team4.jpg`, "photo--ink"],
   [`${IMG}/stage.jpg`, "photo--camel"],
