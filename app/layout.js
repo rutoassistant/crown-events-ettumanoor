@@ -1,4 +1,4 @@
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Cormorant_Garamond, Jost, Cinzel } from "next/font/google";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -15,6 +15,13 @@ const sans = Jost({
   variable: "--font-sans",
 });
 
+const caps = Cinzel({
+  weight: ["400", "600", "700"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-caps",
+});
+
 export const metadata = {
   title: "Crown Events — Weddings & Events, Ettumanoor",
   description:
@@ -23,7 +30,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${caps.variable}`}>
       <body>{children}</body>
     </html>
   );
