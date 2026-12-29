@@ -217,6 +217,8 @@ button { font-family: var(--font-sans); }
 .stats__item { padding: 2.6rem 1rem; text-align: center; border-left: 1px solid var(--gold-line-soft); position: relative; }
 .stats__item:first-child { border-left: 0; }
 .stats__num { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 500; line-height: 1; background: linear-gradient(180deg, var(--gold-bright), var(--gold-deep)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.stats__numrow { display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+.stats__icon { flex: none; color: var(--gold); }
 .stats__num sup { font-size: 0.4em; vertical-align: super; }
 .stats__label { font-family: var(--font-caps); font-size: 0.62rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--muted); margin-top: 0.7rem; }
 
@@ -242,11 +244,14 @@ button { font-family: var(--font-sans); }
 .step { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; width: 9.5rem; text-align: center; }
 .step__num { font-family: var(--font-caps); font-size: 0.95rem; letter-spacing: 0.2em; color: var(--gold); }
 .step__label { font-family: var(--font-caps); font-size: 0.66rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ivory-2); }
-.arrow { color: var(--gold); margin: 0 1.4rem 1.6rem; opacity: 0.7; }
+.arrow { color: var(--gold); margin: 0 1.4rem 1.6rem; opacity: 0.7; display: inline-flex; align-items: center; }
+.arrow svg { display: block; color: var(--gold); }
 
 /* ---------- services ---------- */
 .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3.5rem; }
 .svc { display: flex; justify-content: space-between; gap: 1rem; padding: 1.15rem 0; border-bottom: 1px solid var(--gold-line-soft); align-items: baseline; }
+.svc__title { display: flex; align-items: center; gap: 0.7rem; }
+.svc__icon { flex: none; color: var(--gold); width: 22px; height: 22px; }
 .svc h3 { font-size: 1.35rem; margin: 0; color: var(--ivory); }
 .svc p { font-size: 0.8rem; color: var(--muted); margin: 0; max-width: 14rem; text-align: right; }
 .svc:hover h3 { color: var(--gold-soft); }
@@ -265,7 +270,9 @@ button { font-family: var(--font-sans); }
 .tcard .quote { font-family: var(--font-display); font-style: italic; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.45; max-width: 44rem; margin: 0 auto 1.6rem; color: var(--ivory); }
 .tcard .quote::before { content: "“"; color: var(--gold); }
 .tcard .quote::after { content: "”"; color: var(--gold); }
-.tcard .stars { color: var(--gold); letter-spacing: 0.35em; font-size: 0.8rem; }
+.tcard .stars { color: var(--gold); display: inline-flex; align-items: center; gap: 0.45rem; }
+.tcard .stars svg { display: block; }
+.tcard .stars__icon { fill: var(--gold); stroke: var(--gold); flex: none; }
 .tcard .who { font-family: var(--font-caps); font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); margin-top: 0.8rem; }
 .testi__ctrl { display: flex; justify-content: center; gap: 1.2rem; margin-top: 2.4rem; }
 .testi__ctrl button { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid var(--gold-line); background: transparent; color: var(--gold-soft); font-size: 0.9rem; transition: background 0.3s, color 0.3s, border-color 0.3s; }
@@ -316,6 +323,8 @@ button { font-family: var(--font-sans); }
 .footer h6 { font-family: var(--font-caps); font-size: 0.66rem; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold-soft); margin: 0 0 1.1rem; font-weight: 600; }
 .footer a, .footer li { font-size: 0.82rem; }
 .footer a:hover { color: var(--gold-bright); }
+.footer__linkicon { flex: none; color: var(--gold); margin-right: 0.45rem; vertical-align: -0.12em; }
+.footer a { display: inline-flex; align-items: center; }
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
 .footer__brand .nav__word { font-size: 1.6rem; }
 .footer__bar { border-top: 1px solid var(--gold-line-soft); text-align: center; padding: 1.4rem var(--pad); font-family: var(--font-caps); font-size: 0.7rem; letter-spacing: 0.18em; color: var(--muted); }

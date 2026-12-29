@@ -2,6 +2,7 @@ import Nav from "../components/Nav";
 import Reveal from "../components/Reveal";
 import Testimonials from "../components/Testimonials";
 import Photo, { Img } from "../components/Photo";
+import Icon from "../components/Icon";
 
 const IMG = "/img";
 const heroImg = `${IMG}/hero.jpg`;
@@ -40,14 +41,14 @@ const CATS = [
 const STEPS = ["Requirement Mapping", "Planning", "Designing", "Budget Setting", "Event Execution"];
 
 const SERVICES = [
-  ["Invitations", "Designing the beginning of the story"],
-  ["Event Planning & Design", "Shaping the celebration from concept to execution"],
-  ["Venue & Décor", "Spaces styled with purpose"],
-  ["Logistics & Hospitality", "Seamless guest flow and coordination"],
-  ["Catering & Service", "Refined dining experiences"],
-  ["Sound & Lighting", "Mood-setting soundscapes and light"],
-  ["Experiences", "Interactive, artist-led performances"],
-  ["Photography", "The day as it unfolds"],
+  { t: "Invitations", d: "Designing the beginning of the story", icon: "envelope" },
+  { t: "Event Planning & Design", d: "Shaping the celebration from concept to execution", icon: "compass" },
+  { t: "Venue & Décor", d: "Spaces styled with purpose", icon: "gem" },
+  { t: "Logistics & Hospitality", d: "Seamless guest flow and coordination", icon: "route" },
+  { t: "Catering & Service", d: "Refined dining experiences", icon: "cup" },
+  { t: "Sound & Lighting", d: "Mood-setting soundscapes and light", icon: "speaker" },
+  { t: "Experiences", d: "Interactive, artist-led performances", icon: "sparkle" },
+  { t: "Photography", d: "The day as it unfolds", icon: "camera" },
 ];
 
 const TEAM = [
@@ -108,9 +109,12 @@ export default function Home() {
       {/* STATS */}
       <section className="stats" aria-label="By the numbers">
         <div className="stats__grid">
-          {[["400+", "Celebrations"], ["4.9/5", "Client Rating"], ["12+", "Years of Craft"], ["25+", "Specialists"]].map(([n, l]) => (
+          {[["400+", "Celebrations", "sparkle"], ["4.9/5", "Client Rating", "star"], ["12+", "Years of Craft", "clock"], ["25+", "Specialists", "users"]].map(([n, l, ic]) => (
             <div className="stats__item" key={l}>
-              <div className="stats__num">{n}</div>
+              <div className="stats__numrow">
+                <span className="stats__num">{n}</span>
+                <Icon name={ic} className="stats__icon" size={18} />
+              </div>
               <div className="stats__label">{l}</div>
             </div>
           ))}
@@ -160,7 +164,11 @@ export default function Home() {
           <div className="process__ring">
             {STEPS.map((s, i) => (
               <div style={{ display: "contents" }} key={s}>
-                {i > 0 && <span className="arrow" aria-hidden="true">→</span>}
+                {i > 0 && (
+                  <span className="arrow" aria-hidden="true">
+                    <Icon name="arrow" size={20} />
+                  </span>
+                )}
                 <div className="step">
                   <span className="step__num">{String(i + 1).padStart(2, "0")}</span>
                   <span className="step__label">{s}</span>
@@ -180,10 +188,13 @@ export default function Home() {
           </h2>
         </Reveal>
         <div className="svc-grid">
-          {SERVICES.map(([t, d]) => (
-            <div className="svc" key={t}>
-              <h3 className="display">{t}</h3>
-              <p>{d}</p>
+          {SERVICES.map((s) => (
+            <div className="svc" key={s.t}>
+              <div className="svc__title">
+                <Icon name={s.icon} className="svc__icon" size={22} />
+                <h3 className="display">{s.t}</h3>
+              </div>
+              <p>{s.d}</p>
             </div>
           ))}
         </div>
@@ -320,11 +331,11 @@ export default function Home() {
           <div>
             <h6>Quick Links</h6>
             <ul>
-              <li><a href="#about">About</a></li>
-              <li><a href="#experiences">Experiences</a></li>
-              <li><a href="#process">Process</a></li>
-              <li><a href="#journal">Journal</a></li>
-              <li><a href="#instagram">Instagram</a></li>
+              <li><a href="#about"><Icon name="arrow" className="footer__linkicon" size={13} />About</a></li>
+              <li><a href="#experiences"><Icon name="arrow" className="footer__linkicon" size={13} />Experiences</a></li>
+              <li><a href="#process"><Icon name="arrow" className="footer__linkicon" size={13} />Process</a></li>
+              <li><a href="#journal"><Icon name="arrow" className="footer__linkicon" size={13} />Journal</a></li>
+              <li><a href="#instagram"><Icon name="arrow" className="footer__linkicon" size={13} />Instagram</a></li>
             </ul>
           </div>
         </div>

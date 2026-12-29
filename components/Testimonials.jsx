@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Icon from "./Icon";
 
 const ITEMS = [
   {
@@ -21,7 +22,11 @@ export default function Testimonials() {
         {ITEMS.map((it, idx) => (
           <blockquote className={`tcard ${idx === i ? "is-active" : ""}`} key={it.name}>
             <p className="quote">“{it.quote}”</p>
-            <div className="stars" aria-hidden="true">★★★★★</div>
+            <div className="stars" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <Icon key={i} name="star" className="stars__icon" size={14} />
+              ))}
+            </div>
             <div className="who">{it.name}</div>
           </blockquote>
         ))}
