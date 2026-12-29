@@ -29,10 +29,10 @@ const CATS = [
     grad: "photo",
   },
   {
-    kicker: "Luxury Events",
-    title: "An affair beyond expectations",
-    body: "A luxurious, stylish celebration shaped with precision and thoughtful detail. Every element is coordinated to ensure the experience feels seamless from the first guest to the last song.",
-    img: `${IMG}/luxury.jpg`,
+    kicker: "Traditional Weddings",
+    title: "Rooted in ritual, rich in meaning",
+    body: "From the auspicious muhurtham to the final send-off, we plan every traditional rite with care and reverence. Your family's customs and heritage stay at the heart of the celebration — beautifully staged and flawlessly coordinated.",
+    img: `${IMG}/traditional.jpg`,
     grad: "photo--ink",
   },
 ];
