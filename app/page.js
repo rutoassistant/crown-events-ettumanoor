@@ -66,6 +66,23 @@ const FAQS = [
   ["Can you blend two cultures or faiths in one event?", "Yes. We plan multicultural and interfaith celebrations, customising the ceremonies to honour both sides beautifully."],
 ];
 
+const IG_HANDLE = "crown_events_ettumanoor";
+const IG_PROFILE = `https://www.instagram.com/${IG_HANDLE}`;
+const IG_FEED = [
+  "Dg-Dj32N-IS",
+  "Dgur4h6H1VN",
+  "DgurVD2Jfg4",
+  "Dguq8JUp2l1",
+  "Dguq3QgJllL",
+  "DguqxjvJCy-",
+  "DguqeHzn-hz",
+  "Dgupxcun52T",
+  "DgNm1jPNPJS",
+].map((slug, i) => ({
+  img: `${IMG}/ig/ig${i + 1}.jpg`,
+  url: `https://www.instagram.com/p/${slug}/`,
+}));
+
 export default function Home() {
   return (
     <main id="top">
@@ -226,6 +243,38 @@ export default function Home() {
         </Reveal>
       </section>
 
+      {/* INSTAGRAM LIVE FEED */}
+      <section id="instagram" className="section ig-feed">
+        <Reveal className="shead">
+          <p className="eyebrow">Live From The Floor</p>
+          <h2 className="display">
+            <span className="lm">Straight from</span> <span className="uc">our feed</span>
+          </h2>
+          <div className="ig-handle-row">
+            <span className="ig-live">
+              <span className="ig-live__dot" aria-hidden="true"></span> Live
+            </span>
+            <a className="ig-handle" href={IG_PROFILE} target="_blank" rel="noopener noreferrer">@{IG_HANDLE}</a>
+            <a className="btn ig-follow" href={IG_PROFILE} target="_blank" rel="noopener noreferrer">Follow</a>
+          </div>
+        </Reveal>
+        <Reveal>
+          <div className="ig-grid">
+            {IG_FEED.map((p, i) => (
+              <a key={i} className="ig-tile" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`Crown Events post ${i + 1} on Instagram`}>
+                <Img src={p.img} alt="Crown Events Instagram post" loading="lazy" />
+                <span className="ig-tile__ov">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z" />
+                  </svg>
+                  <span className="ig-tile__more">View post</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
       {/* CTA */}
       <section id="contact" className="section cta">
         <Reveal>
@@ -275,6 +324,7 @@ export default function Home() {
               <li><a href="#experiences">Experiences</a></li>
               <li><a href="#process">Process</a></li>
               <li><a href="#journal">Journal</a></li>
+              <li><a href="#instagram">Instagram</a></li>
             </ul>
           </div>
         </div>
