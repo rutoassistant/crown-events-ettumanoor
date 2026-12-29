@@ -55,6 +55,7 @@ const TEAM = [
   [`${IMG}/team2.jpg`, "photo--rust"],
   [`${IMG}/team3.jpg`, "photo--camel"],
   [`${IMG}/team4.jpg`, "photo--ink"],
+  [`${IMG}/stage.jpg`, "photo--camel"],
 ];
 
 const FAQS = [
