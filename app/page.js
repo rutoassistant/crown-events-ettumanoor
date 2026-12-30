@@ -3,6 +3,7 @@ import Reveal from "../components/Reveal";
 import Testimonials from "../components/Testimonials";
 import Photo, { Img } from "../components/Photo";
 import Icon from "../components/Icon";
+import LiveFeed from "../components/LiveFeed";
 
 const IMG = "/img";
 const heroImg = `${IMG}/hero.jpg`;
@@ -270,19 +271,7 @@ export default function Home() {
           </div>
         </Reveal>
         <Reveal>
-          <div className="ig-grid">
-            {IG_FEED.map((p, i) => (
-              <a key={i} className="ig-tile" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`Crown Events post ${i + 1} on Instagram`}>
-                <Img src={p.img} alt="Crown Events Instagram post" loading="lazy" />
-                <span className="ig-tile__ov">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z" />
-                  </svg>
-                  <span className="ig-tile__more">View post</span>
-                </span>
-              </a>
-            ))}
-          </div>
+          <LiveFeed posts={IG_FEED} handle={IG_HANDLE} profileUrl={IG_PROFILE} />
         </Reveal>
       </section>
 
